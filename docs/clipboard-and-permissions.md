@@ -1,8 +1,7 @@
 # Clipboard and permissions
 
 Copy 2 Markdown keeps page access and clipboard operations within extension-owned boundaries. The
-manifest requests the permissions needed for user-invoked actions; it does not request persistent
-host access.
+manifest requests the permissions needed for user-invoked actions.
 
 ## Permission model
 
@@ -14,8 +13,7 @@ host access.
 | `contextMenus`   | Registers page, selection, and link actions in the browser context menu.     |
 | `offscreen`      | Creates the extension-owned document used for clipboard operations.          |
 
-There are no persistent host permissions. The service worker checks the target URL before trying
-to dispatch an extraction action. Browser-internal and otherwise restricted pages are rejected with
+There are no persistent host permissions. The service worker validates the target URL before dispatching an extraction action. Browser-internal and otherwise restricted pages are rejected with
 a visible error. Local file access is subject to Chrome's separate user-controlled file URL access
 setting.
 

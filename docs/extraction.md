@@ -16,7 +16,7 @@ falls back to a cleaned clone of the page body and prefers a semantic content ro
 1. `main`
 2. `article`
 3. `[role="main"]`
-4. The cleaned body, when none of those roots exists
+4. The cleaned body, when none of those roots exist
 
 The fallback has its own minimum text check. If neither path yields enough content, the action
 returns a visible no-content error rather than copying an empty result.

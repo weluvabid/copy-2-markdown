@@ -33,4 +33,4 @@ Compare the displayed hash with the corresponding line in `SHA256SUMS.txt`.
 
 ## Important platform limitation
 
-Manual unpacked installation is intended for development, testing, and users comfortable managing extensions themselves. Chrome's policies and operating-system restrictions can limit self-hosted extension installation, particularly for managed devices and ordinary Windows/macOS consumer configurations. The Chrome Web Store is the recommended installation path for general users when the listing is available.
+Use **Load unpacked** to install the extracted release directory. On managed devices, administrator policies may restrict Developer mode or unpacked extensions. For a standard browser-managed installation, use the Chrome Web Store listing when available.

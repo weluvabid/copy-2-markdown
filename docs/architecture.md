@@ -39,11 +39,10 @@ conversion pipeline.
 
 `src/content/extraction.ts` produces HTML for either the current page or the current selection.
 Page extraction tries Mozilla Readability first, then uses a cleaned fallback when the page is not
-article-shaped or Readability does not return enough text. The filtering policies are kept in
+article-shaped, or Readability does not return enough text. The filtering policies are kept in
 `src/content/filtering/` rather than being mixed into the converter.
 
-`src/conversion/markdown.ts` turns the extracted HTML into Markdown. It does not depend on Chrome
-APIs, so conversion can be tested directly with HTML fragments. This boundary also keeps URL
+`src/conversion/markdown.ts` turns the extracted HTML into Markdown. With no Chrome API dependencies, conversion can be tested directly with HTML fragments. This boundary also keeps URL
 handling, Markdown formatting, and extraction decisions from becoming one large operation.
 
 ## Clipboard access has its own context
@@ -57,8 +56,7 @@ extension operation on the extension's behalf. See [Clipboard and permissions](c
 
 ## Local-first by design
 
-The extension does not have an account system, application backend, analytics service, or remote
-content-processing endpoint. Page access is requested through `activeTab` after an action is
+The extension has no account system, backend, analytics, or remote content-processing endpoint. Page access is requested through `activeTab` after an action is
 invoked; persistent host permissions are not part of the manifest.
 
 That keeps the operational shape small: there is no service to receive copied content and no

@@ -36,8 +36,7 @@ resolved URL in the Markdown output.
 ## Why conversion is independent
 
 Keeping conversion separate from extraction makes the formatter deterministic for a given HTML
-fragment and base URL. It also means the tests can exercise malformed fragments, nested structures,
-Unicode, escaping, code fences, and table edge cases without loading a browser extension.
+fragment and base URL. Tests can cover malformed HTML, nesting, Unicode, escaping, code fences, and table edge cases without loading the extension.
 
 The unit suite includes ordinary conversion tests and adversarial cases. The browser suite then
 checks that the full extension path—from a real Chromium page to the clipboard—connects those pieces

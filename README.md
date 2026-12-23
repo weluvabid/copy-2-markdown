@@ -23,8 +23,7 @@ and a manual installation path for people who want to try it from a GitHub Relea
   the selected content without injecting a floating selection control into the page.
 - **Copy link as Markdown** — available from the context menu, keyboard shortcut, or popup. On a
   link, it copies that destination; elsewhere, it copies the current page URL as a Markdown link.
-- **Local conversion** — extraction and HTML-to-Markdown conversion happen in the browser. There is
-  no account, application backend, telemetry, or remote content processing.
+- **Local conversion** — extraction and HTML-to-Markdown conversion happen in the browser. Local-only: no account, backend, telemetry, or remote processing.
 
 Conversion supports headings, paragraphs, inline formatting, links, images, nested ordered and
 unordered lists, task lists, fenced code blocks, blockquotes, horizontal rules, and GitHub-Flavored
@@ -37,18 +36,16 @@ unsafe link and image protocols are omitted.
 - `Alt+Shift+L` — copy the current selection as Markdown.
 - `Alt+Shift+K` — copy the current page URL as a Markdown link.
 
-These are suggested shortcuts, not fixed bindings. Chrome may assign different shortcuts or leave
+Chrome may assign different shortcuts or leave
 one unassigned. The popup reads the current assignments and displays `Not assigned` when needed.
 Change them from `chrome://extensions/shortcuts` if they conflict with another browser or system
 shortcut.
 
-## A few decisions worth a look
+## Implementation highlights
 
 - **Page access is on demand.** The extension uses `activeTab` and injects its bundled content script
   after the user invokes an action. It does not request persistent host permissions.
-- **Extraction has a fallback.** Readability is useful for article pages, but not every useful page
-  is an article. When it cannot produce enough content, a cleaned semantic root or the body is used
-  instead.
+- **Extraction has a fallback.** Short or insufficient article extraction falls back to a cleaned semantic root or `<body>`.
 - **Filtering uses separate layers.** Structural elements, semantic controls, and a narrow set
   of framework UI patterns are handled separately. Framework class names alone are not treated as
   proof that an arbitrary element is disposable.
@@ -84,8 +81,8 @@ pnpm exec playwright install chromium
 pnpm test:browser
 ```
 
-`pnpm check` runs linting, formatting, type checks, unit tests, the production build, and manifest
-validation. The Playwright suite exercises the built extension in Chromium.
+`pnpm check` runs linting, formatting checks, type checking, unit tests, and the production build.
+The Playwright suite exercises the built extension in Chromium.
 
 To create and validate a distribution package:
 
